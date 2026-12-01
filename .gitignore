@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Data & MLflow artifacts
+data/raw/
+data/processed/
+mlruns/
+mlflow.db
+*.sqlite
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Superpowers & IDE
+.superpowers/
+.vscode/
+.idea/
