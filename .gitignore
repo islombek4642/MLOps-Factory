@@ -24,3 +24,7 @@ mlflow.db
 .superpowers/
 .vscode/
 .idea/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
