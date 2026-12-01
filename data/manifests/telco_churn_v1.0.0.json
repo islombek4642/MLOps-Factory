@@ -1,0 +1,50 @@
+{
+  "dataset_id": "telco_churn",
+  "version": "1.0.0",
+  "source": "synthetic-telco-churn",
+  "license": "CC0-1.0",
+  "sha256": "2143a20640e18d2d15aafe46333bcf66f0d14b0298434fe8c7841a77e5f55d99",
+  "row_count": 499,
+  "columns": [
+    "customerID",
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges",
+    "Churn"
+  ],
+  "csv_path": "data\\raw\\telco_churn_v1.0.0.csv",
+  "created_at_utc": "2026-12-01T10:41:11.422513+00:00",
+  "quality_report": {
+    "row_count": 499,
+    "duplicate_rows": 0,
+    "missing_counts": {
+      "customerID": 0,
+      "gender": 0,
+      "SeniorCitizen": 0,
+      "Partner": 0,
+      "Dependents": 0,
+      "tenure": 0,
+      "PhoneService": 0,
+      "MultipleLines": 0,
+      "InternetService": 0,
+      "Contract": 0,
+      "PaperlessBilling": 0,
+      "PaymentMethod": 0,
+      "MonthlyCharges": 0,
+      "TotalCharges": 0,
+      "Churn": 0
+    },
+    "target_positive_rate": 0.270541,
+    "is_valid": true
+  }
+}
