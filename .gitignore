@@ -34,3 +34,5 @@ frontend/dist/
 
 # Tunnel temp log
 .tunnel.log
+.backend.log
+.frontend.log

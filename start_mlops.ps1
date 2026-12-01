@@ -58,13 +58,16 @@ if (-not (Test-Path (Join-Path $FrontendDir "node_modules"))) {
 # 5. Backend va Frontendni ishga tushirish
 Write-Host "[4/4] Backend (8000), Frontend (3000) va Tunnel ishga tushirilmoqda..." -ForegroundColor Green
 
-$BackendProc = Start-Process -FilePath $VenvPython `
-    -ArgumentList "-m", "uvicorn", "backend.app.main:app", "--host", "127.0.0.1", "--port", "8000" `
-    -WorkingDirectory $RootDir -PassThru -WindowStyle Minimized
+$BackendLog = Join-Path $RootDir ".backend.log"
+$FrontendLog = Join-Path $RootDir ".frontend.log"
+
+$BackendProc = Start-Process -FilePath "cmd.exe" `
+    -ArgumentList "/c", "`"$VenvPython`" -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 > `"$BackendLog`" 2>&1" `
+    -WorkingDirectory $RootDir -PassThru -WindowStyle Hidden
 
 $FrontendProc = Start-Process -FilePath "cmd.exe" `
-    -ArgumentList "/c", "npm run dev -- --host 127.0.0.1 --port 3000" `
-    -WorkingDirectory $FrontendDir -PassThru -WindowStyle Minimized
+    -ArgumentList "/c", "npm run dev -- --host 127.0.0.1 --port 3000 > `"$FrontendLog`" 2>&1" `
+    -WorkingDirectory $FrontendDir -PassThru -WindowStyle Hidden
 
 # 6. Tunnelni ishga tushirish (cloudflared bo'lsa u, bo'lmasa npx localtunnel)
 $TunnelLog = Join-Path $RootDir ".tunnel.log"
