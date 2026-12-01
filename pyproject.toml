@@ -16,6 +16,7 @@ dependencies = [
     "pyjwt>=2.9.0",
     "bcrypt>=4.0.0",
     "python-multipart>=0.0.9",
+    "aiogram>=3.0.0",
 ]
 
 [project.optional-dependencies]
@@ -26,4 +27,4 @@ dev = [
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["tests", "backend/tests"]
+testpaths = ["tests", "backend/tests", "bot/tests"]
