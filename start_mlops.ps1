@@ -78,8 +78,7 @@ $FrontendProc = Start-Process -FilePath "cmd.exe" `
     -WorkingDirectory $FrontendDir -PassThru -WindowStyle Hidden
 
 # 6. Tunnelni ishga tushirish (cloudflared bo'lsa u, bo'lmasa npx localtunnel)
-$TunnelLog = Join-Path $RootDir ".tunnel.log"
-if (Test-Path $TunnelLog) { Remove-Item $TunnelLog -Force }
+$TunnelLog = Join-Path $env:TEMP "mlops_tunnel_$(Get-Random).log"
 
 if (Get-Command cloudflared -ErrorAction SilentlyContinue) {
     Write-Host "[TUNNEL] cloudflared ishga tushirilmoqda..." -ForegroundColor Cyan
@@ -128,7 +127,7 @@ try {
     Write-Host "Servislar to'xtatilmoqda..." -ForegroundColor Yellow
     foreach ($p in @($TunnelProc, $FrontendProc, $BackendProc)) {
         if ($p -and -not $p.HasExited) {
-            Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+            cmd.exe /c "taskkill /PID $($p.Id) /T /F >nul 2>&1"
         }
     }
     if (Test-Path $TunnelLog) { Remove-Item $TunnelLog -Force -ErrorAction SilentlyContinue }
