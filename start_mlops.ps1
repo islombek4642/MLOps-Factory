@@ -40,9 +40,17 @@ if (-not (Test-Path $VenvPython)) {
     python -m venv $VenvDir
 }
 
-Write-Host "[2/4] Python kutubxonalari tekshirilmoqda / o'rnatilmoqda..." -ForegroundColor Green
-& $VenvPython -m pip install --upgrade pip --quiet
-& $VenvPython -m pip install -e ".[dev]" --quiet
+$InstalledMarker = Join-Path $VenvDir ".installed"
+if (-not (Test-Path $InstalledMarker)) {
+    Write-Host "[2/4] Python kutubxonalari o'rnatilmoqda (birinchi marta 1-2 daqiqa ketishi mumkin)..." -ForegroundColor Green
+    & $VenvPython -m pip install --upgrade pip
+    & $VenvPython -m pip install -e ".[dev]"
+    if ($LASTEXITCODE -eq 0) {
+        New-Item -ItemType File -Path $InstalledMarker -Force | Out-Null
+    }
+} else {
+    Write-Host "[2/4] Python kutubxonalari allaqachon o'rnatilgan." -ForegroundColor Green
+}
 
 # 4. Frontend kutubxonalari
 $FrontendDir = Join-Path $RootDir "frontend"
