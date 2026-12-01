@@ -36,3 +36,4 @@ frontend/dist/
 .tunnel.log
 .backend.log
 .frontend.log
+*.egg-info/
