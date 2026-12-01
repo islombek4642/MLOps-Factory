@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import io
 import secrets
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+import pandas as pd
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
@@ -20,6 +22,7 @@ from backend.app.models.entities import (
     User,
 )
 from backend.app.services.audit_service import record_audit
+from backend.app.services.dataset_service import create_uploaded_dataset
 from backend.app.services.job_service import run_training_job
 
 router = APIRouter(prefix="/bot", tags=["bot"])
@@ -205,4 +208,43 @@ def bot_report(chat_id: str, db: Session = Depends(get_db)):
         "jobs_count": db.query(TrainingJob).count(),
         "models_count": db.query(ModelVersion).count(),
         "production_version": prod.version_number if prod else None,
+    }
+
+
+@router.post("/by-chat/{chat_id}/upload", status_code=status.HTTP_201_CREATED)
+async def bot_upload_dataset(
+    chat_id: str,
+    request: Request,
+    file: UploadFile = File(...),
+    dataset_id: str = Form("telco_churn"),
+    version: str = Form("1.0.0"),
+    db: Session = Depends(get_db),
+):
+    """Upload and version a CSV dataset from a linked Telegram user."""
+    user = _resolve_linked_user(db, chat_id)
+    if user.role not in {"admin", "ml_engineer"}:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=f"Role '{user.role}' cannot upload datasets.",
+        )
+    if not file.filename or not file.filename.lower().endswith(".csv"):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Only .csv files are accepted.",
+        )
+    raw = await file.read()
+    df = pd.read_csv(io.BytesIO(raw))
+    record = create_uploaded_dataset(
+        db=db,
+        settings=request.app.state.settings,
+        user_id=user.id,
+        df=df,
+        dataset_id=dataset_id,
+        version=version,
+    )
+    return {
+        "id": record.id,
+        "dataset_id": record.dataset_id,
+        "version": record.version,
+        "row_count": record.row_count,
     }

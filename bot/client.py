@@ -60,3 +60,18 @@ class BackendBotClient:
 
     async def get_report(self, chat_id: str) -> dict:
         return await self._request("GET", f"/api/v1/bot/by-chat/{chat_id}/report")
+
+    async def upload_dataset(
+        self,
+        chat_id: str,
+        filename: str,
+        content: bytes,
+        dataset_id: str = "telco_churn",
+        version: str = "1.0.0",
+    ) -> dict:
+        return await self._request(
+            "POST",
+            f"/api/v1/bot/by-chat/{chat_id}/upload",
+            files={"file": (filename, content, "text/csv")},
+            data={"dataset_id": dataset_id, "version": version},
+        )

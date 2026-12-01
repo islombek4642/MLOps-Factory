@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from backend.app.api.v1.router import api_router
 from backend.app.core.config import Settings, get_settings
 from backend.app.core.database import build_engine, build_session_factory, init_db
+from backend.app.core.rate_limit import RateLimitMiddleware
 
 
 def create_app(settings_override: Settings | None = None) -> FastAPI:
@@ -26,6 +27,10 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
     app.state.engine = engine
     app.state.session_factory = session_factory
 
+    app.add_middleware(
+        RateLimitMiddleware,
+        max_requests_per_minute=settings.rate_limit_per_minute,
+    )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],

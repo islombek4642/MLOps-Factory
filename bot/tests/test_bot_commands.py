@@ -69,3 +69,9 @@ async def test_bot_client_against_asgi_backend(tmp_path: Path):
 
         datasets = await bot_client.list_datasets("555111")
         assert datasets == []
+
+        from ml.data.generator import generate_telco_churn
+
+        csv_bytes = generate_telco_churn(n_samples=60, random_state=42).to_csv(index=False).encode("utf-8")
+        uploaded = await bot_client.upload_dataset("555111", "sample.csv", csv_bytes)
+        assert uploaded["row_count"] == 60

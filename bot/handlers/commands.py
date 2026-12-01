@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from aiogram import Router
+from aiogram import Bot, F, Router
 from aiogram.filters import Command, CommandObject
 from aiogram.types import Message
 
@@ -19,6 +19,7 @@ def build_help_text() -> str:
         "/link <kod> - Web akkaunt bilan bog'lash\n"
         "/help - Buyruqlar ro'yxati\n"
         "/datasets - Datasetlar ro'yxati\n"
+        "/upload - CSV dataset yuborish yo'riqnomasi\n"
         "/run <dataset_id> [baseline|gbdt] - Training boshlash\n"
         "/status <job_id> - Vazifa holati\n"
         "/alerts - Oxirgi ogohlantirishlar\n"
@@ -157,5 +158,34 @@ async def cmd_report(message: Message, api: BackendBotClient):
     try:
         report = await api.get_report(str(message.chat.id))
         await message.answer(format_report_text(report))
+    except BackendBotError as exc:
+        await message.answer(f"Xatolik: {exc.detail}")
+
+
+@router.message(Command("upload"))
+async def cmd_upload(message: Message):
+    await message.answer(
+        "Telco Churn sxemasidagi .csv faylni chatga hujjat (Document) sifatida yuboring."
+    )
+
+
+@router.message(F.document)
+async def handle_csv_document(message: Message, bot: Bot, api: BackendBotClient):
+    doc = message.document
+    if not doc or not doc.file_name or not doc.file_name.lower().endswith(".csv"):
+        await message.answer("Faqat .csv formatidagi fayllar qabul qilinadi.")
+        return
+    file_info = await bot.get_file(doc.file_id)
+    buf = await bot.download_file(file_info.file_path)
+    content = buf.read()
+    try:
+        res = await api.upload_dataset(
+            chat_id=str(message.chat.id),
+            filename=doc.file_name,
+            content=content,
+        )
+        await message.answer(
+            f"Dataset yuklandi: #{res['id']} {res['dataset_id']} v{res['version']} ({res['row_count']} qator)"
+        )
     except BackendBotError as exc:
         await message.answer(f"Xatolik: {exc.detail}")

@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     refresh_token_expire_days: int = 7
     data_raw_dir: str = "data/raw"
     data_manifests_dir: str = "data/manifests"
+    rate_limit_per_minute: int = 120
 
 
 @lru_cache
