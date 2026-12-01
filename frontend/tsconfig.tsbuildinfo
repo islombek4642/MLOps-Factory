@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/features/auth/authpanel.tsx","./src/features/datasets/datasetspanel.tsx","./src/features/jobs/jobspanel.tsx","./src/features/models/modelspanel.tsx","./src/features/monitoring/driftpanel.tsx","./src/services/api.ts","./src/types/api.ts"],"version":"5.7.3"}
