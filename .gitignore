@@ -31,3 +31,6 @@ frontend/dist/
 
 # Local SQLite databases
 *.db
+
+# Tunnel temp log
+.tunnel.log

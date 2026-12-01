@@ -19,7 +19,14 @@ Universitet ekspert darajadagi 11-loyiha (**MLOps Factory**): ML modellarini qay
 
 ## O‘rnatish va Ishga Tushirish (Windows)
 
-### 1. Muhit o‘zgaruvchilari
+### Tezkor avtomatik ishga tushirish (tavsiya etiladi)
+Istalgan Windows kompyuterda barcha kutubxonalarni o‘rnatish, Backend, Frontend va HTTPS Tunnelni avtomatik yoqish uchun **`start_mlops.bat`** ni ikki marta bosing yoki PowerShell’da ishga tushiring:
+```powershell
+.\start_mlops.ps1
+```
+Skript tayyor bo‘lgach, Telegram Serverless botga yuborish uchun `/set_backend https://...` buyrug‘ini chiqarib beradi.
+
+### 1. Muhit o‘zgaruvchilari (qo‘lda sozlash)
 `.env.example` faylidan nusxa olib `.env` yarating va `JWT_SECRET_KEY` hamda `TELEGRAM_BOT_TOKEN` qiymatlarini kiriting (hech qachon `.env` ni Git’ga commit qilmang).
 
 ### 2. Python bog‘liqliklari va Backend
