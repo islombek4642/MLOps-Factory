@@ -23,7 +23,7 @@ export function DatasetsPanel({ canEdit }: { canEdit: boolean }) {
   return (
     <section className="rounded-xl border border-slate-800 bg-slate-900 p-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 className="text-lg font-semibold text-white">Datasets & Quality</h2>
+        <h2 className="text-lg font-semibold text-white">Datasetlar va Sifat Nazorati</h2>
         {canEdit && (
           <div className="flex items-center gap-2">
             <input
@@ -45,7 +45,7 @@ export function DatasetsPanel({ canEdit }: { canEdit: boolean }) {
               disabled={createMut.isPending}
               className="rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
             >
-              {createMut.isPending ? "Generating..." : "+ Generate Version"}
+              {createMut.isPending ? "Yaratilmoqda..." : "+ Yangi versiya yaratish"}
             </button>
           </div>
         )}
@@ -54,10 +54,10 @@ export function DatasetsPanel({ canEdit }: { canEdit: boolean }) {
       {createMut.error && (
         <p className="mt-2 text-xs text-rose-400">{(createMut.error as Error).message}</p>
       )}
-      {isLoading && <p className="mt-4 text-sm text-slate-400">Loading datasets...</p>}
+      {isLoading && <p className="mt-4 text-sm text-slate-400">Datasetlar yuklanmoqda...</p>}
       {error && <p className="mt-4 text-sm text-rose-400">{(error as Error).message}</p>}
       {!isLoading && datasets?.length === 0 && (
-        <p className="mt-4 text-sm text-slate-400">No datasets registered yet.</p>
+        <p className="mt-4 text-sm text-slate-400">Hozircha datasetlar ro‘yxatga olinmagan.</p>
       )}
 
       {datasets && datasets.length > 0 && (
@@ -67,10 +67,10 @@ export function DatasetsPanel({ canEdit }: { canEdit: boolean }) {
               <tr>
                 <th className="py-2">ID</th>
                 <th className="py-2">Dataset</th>
-                <th className="py-2">Version</th>
-                <th className="py-2">Rows</th>
+                <th className="py-2">Versiya</th>
+                <th className="py-2">Qatorlar</th>
                 <th className="py-2">SHA-256</th>
-                <th className="py-2">Action</th>
+                <th className="py-2">Amal</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/70">
@@ -86,7 +86,7 @@ export function DatasetsPanel({ canEdit }: { canEdit: boolean }) {
                       onClick={async () => setSelectedProfile(await api.getDatasetProfile(d.id))}
                       className="text-indigo-400 hover:underline"
                     >
-                      Inspect Profile
+                      Profilni ko‘rish
                     </button>
                   </td>
                 </tr>
@@ -100,15 +100,15 @@ export function DatasetsPanel({ canEdit }: { canEdit: boolean }) {
         <div className="mt-4 rounded-lg border border-slate-800 bg-slate-950 p-3 text-xs">
           <div className="flex justify-between">
             <span className="font-semibold text-indigo-300">
-              {selectedProfile.dataset_id} v{selectedProfile.version} Profile
+              {selectedProfile.dataset_id} v{selectedProfile.version} Profili
             </span>
             <button onClick={() => setSelectedProfile(null)} className="text-slate-400">
-              Close
+              Yopish
             </button>
           </div>
           <p className="mt-1 text-slate-300">
-            Valid: {String(selectedProfile.quality_report.is_valid)} | Duplicates:{" "}
-            {selectedProfile.quality_report.duplicate_rows} | Churn rate:{" "}
+            Yaroqli: {selectedProfile.quality_report.is_valid ? "Ha" : "Yo‘q"} | Dublikatlar:{" "}
+            {selectedProfile.quality_report.duplicate_rows} | Churn ulushi:{" "}
             {(selectedProfile.quality_report.target_positive_rate * 100).toFixed(1)}%
           </p>
         </div>

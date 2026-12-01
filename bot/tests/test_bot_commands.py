@@ -14,7 +14,7 @@ from bot.services.notifications import (
 
 
 def test_notification_formatters():
-    assert "succeeded" in format_training_alert(1, "gbdt", True)
+    assert "muvaffaqiyatli" in format_training_alert(1, "gbdt", True)
     assert "v3" in format_deploy_alert("telco-churn", 3, "production")
     assert "CRITICAL" in format_drift_alert("critical", 0.42)
 

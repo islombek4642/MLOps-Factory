@@ -54,16 +54,16 @@ export function ModelsPanel({ role }: { role: Role }) {
   return (
     <section className="rounded-xl border border-slate-800 bg-slate-900 p-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 className="text-lg font-semibold text-white">Model Registry & Live Inference</h2>
+        <h2 className="text-lg font-semibold text-white">Model Registry va Jonli Bashorat</h2>
         <div className="flex items-center gap-2 text-xs">
-          <label className="text-slate-400">Tenure:</label>
+          <label className="text-slate-400">Muddat (oy):</label>
           <input
             type="number"
             value={tenure}
             onChange={(e) => setTenure(Number(e.target.value))}
             className="w-16 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-white"
           />
-          <label className="text-slate-400">Monthly $:</label>
+          <label className="text-slate-400">Oylik to‘lov (\$):</label>
           <input
             type="number"
             value={monthlyCharges}
@@ -73,9 +73,9 @@ export function ModelsPanel({ role }: { role: Role }) {
         </div>
       </div>
 
-      {isLoading && <p className="mt-4 text-sm text-slate-400">Loading models...</p>}
+      {isLoading && <p className="mt-4 text-sm text-slate-400">Modellar yuklanmoqda...</p>}
       {!isLoading && models?.length === 0 && (
-        <p className="mt-4 text-sm text-slate-400">No model versions trained yet.</p>
+        <p className="mt-4 text-sm text-slate-400">Hozircha o‘qitilgan modellar yo‘q.</p>
       )}
 
       {models && models.length > 0 && (
@@ -83,12 +83,12 @@ export function ModelsPanel({ role }: { role: Role }) {
           <table className="w-full text-left text-xs">
             <thead className="border-b border-slate-800 text-slate-400">
               <tr>
-                <th className="py-2">Version</th>
-                <th className="py-2">Stage</th>
+                <th className="py-2">Versiya</th>
+                <th className="py-2">Bosqich</th>
                 <th className="py-2">Val AUC</th>
                 <th className="py-2">Val F1</th>
                 <th className="py-2">Gate</th>
-                <th className="py-2">Actions</th>
+                <th className="py-2">Amallar</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/70">
@@ -104,14 +104,14 @@ export function ModelsPanel({ role }: { role: Role }) {
                   </td>
                   <td className="py-2">{m.metrics.val_metrics?.roc_auc?.toFixed(3) ?? "-"}</td>
                   <td className="py-2">{m.metrics.val_metrics?.f1?.toFixed(3) ?? "-"}</td>
-                  <td className="py-2">{m.passed_gate ? "PASS" : "FAIL"}</td>
+                  <td className="py-2">{m.passed_gate ? "O‘TDI" : "O‘TMADI"}</td>
                   <td className="flex flex-wrap gap-2 py-2">
                     {(role === "admin" || role === "ml_engineer") && m.stage === "candidate" && (
                       <button
                         onClick={() => promoteMut.mutate({ id: m.id, stage: "staging" })}
                         className="rounded bg-amber-600 px-2 py-1 text-white hover:bg-amber-500"
                       >
-                        To Staging
+                        Staging ga o‘tkazish
                       </button>
                     )}
                     {role === "admin" && m.stage === "staging" && (
@@ -119,7 +119,7 @@ export function ModelsPanel({ role }: { role: Role }) {
                         onClick={() => promoteMut.mutate({ id: m.id, stage: "production" })}
                         className="rounded bg-emerald-600 px-2 py-1 text-white hover:bg-emerald-500"
                       >
-                        To Production
+                        Production ga chiqarish
                       </button>
                     )}
                     {role === "admin" && m.stage === "archived" && (
@@ -127,14 +127,14 @@ export function ModelsPanel({ role }: { role: Role }) {
                         onClick={() => rollbackMut.mutate(m.id)}
                         className="rounded bg-rose-600 px-2 py-1 text-white hover:bg-rose-500"
                       >
-                        Rollback
+                        Orqaga qaytarish (Rollback)
                       </button>
                     )}
                     <button
                       onClick={() => handlePredict(m.id)}
                       className="rounded bg-indigo-600 px-2 py-1 text-white hover:bg-indigo-500"
                     >
-                      Predict
+                      Bashorat qilish
                     </button>
                   </td>
                 </tr>
@@ -146,8 +146,8 @@ export function ModelsPanel({ role }: { role: Role }) {
 
       {prediction && (
         <div className="mt-4 rounded-lg border border-indigo-800 bg-indigo-950/40 p-3 text-xs text-indigo-200">
-          Prediction (v{prediction.model_version}, {prediction.stage}):{" "}
-          <strong>{prediction.predicted_churn === 1 ? "CHURN" : "STAY"}</strong> (probability:{" "}
+          Natija (v{prediction.model_version}, {prediction.stage}):{" "}
+          <strong>{prediction.predicted_churn === 1 ? "KETADI (CHURN)" : "QOLADI"}</strong> (ehtimollik:{" "}
           {(prediction.churn_probability * 100).toFixed(2)}%)
         </div>
       )}

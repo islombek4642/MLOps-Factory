@@ -52,8 +52,8 @@ export function App() {
           <div>
             <h1 className="text-xl font-bold text-white">MLOps Factory</h1>
             <p className="text-xs text-slate-400">
-              Logged in as <strong>{user.username}</strong> ({user.role}) | Production Model:{" "}
-              {health?.production_model_version ? `v${health.production_model_version}` : "None"}
+              Foydalanuvchi: <strong>{user.username}</strong> ({user.role}) | Production model:{" "}
+              {health?.production_model_version ? `v${health.production_model_version}` : "Yo‘q"}
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -61,20 +61,20 @@ export function App() {
               onClick={async () => setLinkCode((await api.createBotLinkCode()).code)}
               className="rounded-lg border border-indigo-700 bg-indigo-950/60 px-3 py-1.5 text-xs font-medium text-indigo-200 hover:bg-indigo-900"
             >
-              Telegram Link Code
+              Telegram bog‘lash kodi
             </button>
             <button
               onClick={handleLogout}
               className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-800"
             >
-              Logout
+              Chiqish
             </button>
           </div>
         </div>
         {linkCode && (
           <div className="mx-auto mt-3 max-w-6xl rounded-lg border border-indigo-800 bg-indigo-950/50 px-4 py-2 text-xs text-indigo-200">
-            Send <code className="font-mono font-bold">/link {linkCode}</code> to the Telegram bot
-            (one-time code).
+            Telegram botga bir martalik kodni yuboring:{" "}
+            <code className="font-mono font-bold">/link {linkCode}</code>
           </div>
         )}
       </header>

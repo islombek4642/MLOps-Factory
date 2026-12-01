@@ -38,13 +38,13 @@ export function DriftPanel({ canCheck }: { canCheck: boolean }) {
     <section className="rounded-xl border border-slate-800 bg-slate-900 p-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-white">Data Drift Monitoring (PSI & KS-Test)</h2>
+          <h2 className="text-lg font-semibold text-white">Data Drift Monitoringi (PSI va KS-test)</h2>
           <p className="text-xs text-slate-400">
-            PSI &lt; 0.10 OK | 0.10–0.25 Warning | &gt;= 0.25 Critical
+            PSI &lt; 0.10 Normal | 0.10–0.25 Ogohlantirish | &gt;= 0.25 Kritik
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs">
-          <label className="text-slate-400">Simulated MonthlyCharges:</label>
+          <label className="text-slate-400">Sinov oylik to‘lov:</label>
           <input
             type="number"
             value={shiftedCharges}
@@ -56,7 +56,7 @@ export function DriftPanel({ canCheck }: { canCheck: boolean }) {
             disabled={driftMut.isPending || !datasets?.length}
             className="rounded bg-purple-600 px-3 py-1.5 font-medium text-white hover:bg-purple-500 disabled:opacity-50"
           >
-            {driftMut.isPending ? "Checking..." : "Run Drift Check"}
+            {driftMut.isPending ? "Tekshirilmoqda..." : "Drift tekshirish"}
           </button>
         </div>
       </div>
@@ -65,10 +65,10 @@ export function DriftPanel({ canCheck }: { canCheck: boolean }) {
         <div className="mt-4 space-y-2 text-xs">
           <div className="flex items-center gap-3">
             <span>
-              Overall Status:{" "}
+              Umumiy holat:{" "}
               <strong className="uppercase">{driftMut.data.overall_status}</strong>
             </span>
-            <span className="text-slate-400">Max PSI: {driftMut.data.max_psi.toFixed(4)}</span>
+            <span className="text-slate-400">Maksimal PSI: {driftMut.data.max_psi.toFixed(4)}</span>
           </div>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {driftMut.data.features.slice(0, 6).map((f) => (
