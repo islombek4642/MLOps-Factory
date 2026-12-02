@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     MLOps Factory — Barcha servislarni avtomatik o'rnatish va ishga tushirish skripti (Windows).
 .DESCRIPTION
@@ -66,16 +66,42 @@ if (-not (Test-Path (Join-Path $FrontendDir "node_modules"))) {
 # 5. Backend va Frontendni ishga tushirish
 Write-Host "[4/4] Backend (8000), Frontend (3000) va Tunnel ishga tushirilmoqda..." -ForegroundColor Green
 
-$BackendLog = Join-Path $RootDir ".backend.log"
-$FrontendLog = Join-Path $RootDir ".frontend.log"
+$BackendOutLog = Join-Path $RootDir ".backend.out.log"
+$BackendErrLog = Join-Path $RootDir ".backend.err.log"
+$FrontendOutLog = Join-Path $RootDir ".frontend.out.log"
+$FrontendErrLog = Join-Path $RootDir ".frontend.err.log"
 
-$BackendProc = Start-Process -FilePath "cmd.exe" `
-    -ArgumentList "/c", "`"$VenvPython`" -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 > `"$BackendLog`" 2>&1" `
-    -WorkingDirectory $RootDir -PassThru -WindowStyle Hidden
+$BackendProc = Start-Process -FilePath $VenvPython `
+    -ArgumentList "-m", "uvicorn", "backend.app.main:app", "--host", "127.0.0.1", "--port", "8000" `
+    -WorkingDirectory $RootDir `
+    -RedirectStandardOutput $BackendOutLog `
+    -RedirectStandardError $BackendErrLog `
+    -PassThru -WindowStyle Hidden
 
-$FrontendProc = Start-Process -FilePath "cmd.exe" `
-    -ArgumentList "/c", "npm run dev -- --host 127.0.0.1 --port 3000 > `"$FrontendLog`" 2>&1" `
-    -WorkingDirectory $FrontendDir -PassThru -WindowStyle Hidden
+$FrontendProc = Start-Process -FilePath "npm.cmd" `
+    -ArgumentList "run", "dev", "--", "--host", "127.0.0.1", "--port", "3000" `
+    -WorkingDirectory $FrontendDir `
+    -RedirectStandardOutput $FrontendOutLog `
+    -RedirectStandardError $FrontendErrLog `
+    -PassThru -WindowStyle Hidden
+
+# Backend tayyor bo'lishini kutish (maksimum 20 soniya)
+$BackendReady = $false
+for ($i = 0; $i -lt 20; $i++) {
+    try {
+        $resp = Invoke-WebRequest -Uri "http://127.0.0.1:8000/api/v1/health" -UseBasicParsing -TimeoutSec 2
+        if ($resp.StatusCode -eq 200) {
+            $BackendReady = $true
+            break
+        }
+    } catch {
+        Start-Sleep -Seconds 1
+    }
+}
+if (-not $BackendReady) {
+    Write-Host "[XATO] Backend (8000) ishga tushmadi! Log:" -ForegroundColor Red
+    if (Test-Path $BackendErrLog) { Get-Content $BackendErrLog | Write-Host -ForegroundColor Red }
+}
 
 # 6. Tunnelni ishga tushirish (cloudflared bo'lsa u, bo'lmasa npx localtunnel)
 $TunnelLog = Join-Path $env:TEMP "mlops_tunnel_$(Get-Random).log"

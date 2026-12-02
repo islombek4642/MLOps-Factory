@@ -37,3 +37,5 @@ frontend/dist/
 .backend.log
 .frontend.log
 *.egg-info/
+.backend.*.log
+.frontend.*.log
