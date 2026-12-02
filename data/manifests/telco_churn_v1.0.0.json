@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "source": "synthetic-telco-churn",
   "license": "CC0-1.0",
-  "sha256": "2143a20640e18d2d15aafe46333bcf66f0d14b0298434fe8c7841a77e5f55d99",
-  "row_count": 499,
+  "sha256": "8566cbc6526a0862c73ae038f1f79ad90908dd1509e2378168f154e57507b2ea",
+  "row_count": 500,
   "columns": [
     "customerID",
     "gender",
@@ -23,9 +23,9 @@
     "Churn"
   ],
   "csv_path": "data\\raw\\telco_churn_v1.0.0.csv",
-  "created_at_utc": "2026-12-01T10:41:11.422513+00:00",
+  "created_at_utc": "2026-12-02T10:24:23.361210+00:00",
   "quality_report": {
-    "row_count": 499,
+    "row_count": 500,
     "duplicate_rows": 0,
     "missing_counts": {
       "customerID": 0,
@@ -44,7 +44,7 @@
       "TotalCharges": 0,
       "Churn": 0
     },
-    "target_positive_rate": 0.270541,
+    "target_positive_rate": 0.304,
     "is_valid": true
   }
 }

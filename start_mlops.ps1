@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     MLOps Factory — Barcha servislarni avtomatik o'rnatish va ishga tushirish skripti (Windows).
 .DESCRIPTION
